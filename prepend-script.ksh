@@ -71,17 +71,17 @@ perl -ne 'print "[TEST] $_"'
 # This is buffered and possibly not what you want
 python1()
 {
-python -uSc 'import sys
-for line in sys.stdin: print "[TEST]",line,'
+python3 -uSc 'import sys
+for line in sys.stdin: print("[TEST]",line,)'
 }
- 
+
 python2()
 {
-python -uSc 'import sys
+python3 -uSc 'import sys
 while 1:
  line = sys.stdin.readline()
  if not line: break
- print "[TEST]",line,'
+ print("[TEST]",line,)'
 }
 
 # Example for a dynamic binary
@@ -136,7 +136,7 @@ cat "$INPUT" >/dev/null
 cat "$INPUT" >/dev/null
 cat "$INPUT" >/dev/null
 #run 1 >/dev/null
-echo
+echo : "$@"
 run "$2" "$1" | awk -v L="$2*$1" 'function put(a,b) { for (a in x) { b="\n"; printf("%s=%s ", a, x[a]) } delete x; if (b) printf b; } $0=="" { next } $1=="run" { put(); } { a=$1; $1=""; gsub(/^[[:space:]]/,""); x[a]=$0; } END { put() }'
 }
 
