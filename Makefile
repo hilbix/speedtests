@@ -22,12 +22,12 @@ prepend-script-test:	depends
 	ksh prepend-script.kshcompiledtmp
 
 unbuffered.static:	unbuffered/tino/Makefile unbuffered/unbuffered.c
-	cd unbuffered && make clean static
-	cp unbuffered/unbuffered unbuffered.static
+	cd unbuffered && make static
+	cp unbuffered/unbuffered.static unbuffered.static
 	strip unbuffered.static
 
 unbuffered.dynamic:	unbuffered/tino/Makefile unbuffered/unbuffered.c
-	cd unbuffered && make clean all
+	cd unbuffered && make all
 	cp unbuffered/unbuffered unbuffered.dynamic
 	strip unbuffered.dynamic
 
